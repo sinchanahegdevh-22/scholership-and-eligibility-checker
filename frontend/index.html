@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scholarship &amp; Eligibility Checker</title>
+  <meta name="description" content="Check your eligibility for Central and State government scholarships in a few clicks.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ Icon sprite ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-rupee" viewBox="0 0 24 24"><path d="M7 5h10M7 9h10M7 5c5 0 7 2 7 4s-2 4-7 4l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-group" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20c.6-3.4 3-5 6-5s5.4 1.6 6 5M16 14.5c2.6 0 4.4 1.4 5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2" fill="currentColor"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3 6M12 15l3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H4zM17 14h3v5h-3zM20 19c0 1.5-2 2-5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3c0 3 1.5 4 4 4M17 6h4c0 3-1.5 4-4 4M12 14v4M8 21h8M9 18h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<div class="privacy-bar" role="note">
+  <svg class="ico"><use href="#i-lock"/></svg>
+  <span data-i18n="privacy">Your eligibility details are processed in memory and never saved.</span>
+</div>
+
+<!-- ============ Header ============ -->
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#home" data-view-link="home" aria-label="Scholarship and Eligibility Checker">
+      <svg class="brand-mark" viewBox="0 0 48 40" aria-hidden="true">
+        <polygon points="24,3 46,13 24,23 2,13" fill="var(--brand)"/>
+        <path d="M11 18v9c0 3 6 6 13 6s13-3 13-6v-9l-13 6z" fill="var(--brand-2)"/>
+        <path d="M43 14v12" stroke="var(--saffron)" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="43" cy="28" r="2.4" fill="var(--saffron)"/>
+      </svg>
+      <span class="brand-text"><span data-i18n="brand_1">Scholarship &amp;</span><br><span data-i18n="brand_2">Eligibility Checker</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="#home"     data-view-link="home"     data-i18n="nav_home">Home</a>
+      <a href="#insights" data-view-link="insights" data-i18n="nav_insights">Insights</a>
+      <a href="#apisetu"  data-view-link="apisetu"  data-i18n="nav_apisetu">API Setu</a>
+      <a href="#faq"      data-view-link="faq"      data-i18n="nav_faq">FAQs</a>
+    </nav>
+
+    <div class="controls">
+      <label class="visually-hidden" for="lang" data-i18n="lang_label">Language</label>
+      <select id="lang" class="lang-select">
+        <option value="en">English</option>
+        <option value="kn">ಕನ್ನಡ</option>
+        <option value="hi">हिंदी</option>
+      </select>
+      <button id="theme-btn" class="icon-btn" type="button" aria-label="Switch theme">
+        <svg class="ico sun"><use href="#i-sun"/></svg>
+        <svg class="ico moon"><use href="#i-moon"/></svg>
+      </button>
+      <div id="auth-area" class="auth-area">
+        <button id="open-auth" class="btn btn-solid btn-sm" type="button">
+          <svg class="ico"><use href="#i-user"/></svg><span data-i18n="login">Login</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HOME ================= -->
+<section id="view-home" class="view">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="chip"><svg class="ico"><use href="#i-trophy"/></svg><span data-i18n="hero_chip">Central and State government schemes</span></p>
+        <h1>
+          <span data-i18n="h1_a">Find your</span><br>
+          <span class="grad" data-i18n="h1_b">scholarship</span> <span data-i18n="h1_c">today</span>
+        </h1>
+        <p class="lead" data-i18n="hero_sub">Check your eligibility for Central and State government scholarships in a few clicks.</p>
+        <ul class="pills">
+          <li><svg class="ico"><use href="#i-shield"/></svg><span data-i18n="pill_1">Rule-based, explainable results</span></li>
+          <li><svg class="ico"><use href="#i-bolt"/></svg><span id="schemes-count" data-i18n="pill_2">Scheme data loaded from the API</span></li>
+          <li><svg class="ico"><use href="#i-chart"/></svg><span data-i18n="pill_3">Near-miss insights</span></li>
+        </ul>
+      </div>
+
+      <!-- Original illustration: books, cap, laurel -->
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 360" role="img">
+          <defs>
+            <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient>
+            <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+            <linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2461"/><stop offset="1" stop-color="#1b1740"/></linearGradient>
+          </defs>
+          <ellipse cx="270" cy="326" rx="200" ry="16" fill="#6d28d9" opacity=".14"/>
+          <circle cx="400" cy="120" r="110" fill="#8b5cf6" opacity=".10"/>
+          <circle cx="120" cy="90" r="60" fill="#f5a623" opacity=".12"/>
+          <!-- laurel left -->
+          <g fill="#3b2f8f" opacity=".85">
+            <ellipse cx="82" cy="250" rx="14" ry="38" transform="rotate(-20 82 250)"/>
+            <ellipse cx="62" cy="214" rx="12" ry="32" transform="rotate(-38 62 214)"/>
+            <ellipse cx="100" cy="214" rx="11" ry="30" transform="rotate(-6 100 214)"/>
+            <ellipse cx="78" cy="180" rx="10" ry="26" transform="rotate(-24 78 180)"/>
+          </g>
+          <!-- books -->
+          <g>
+            <rect x="110" y="262" width="320" height="46" rx="8" fill="url(#gC)"/>
+            <rect x="122" y="270" width="296" height="30" rx="5" fill="#f5f1ff"/>
+            <path d="M130 278h280M130 286h280M130 294h280" stroke="#d6cdf5" stroke-width="2"/>
+            <rect x="130" y="212" width="290" height="46" rx="8" fill="url(#gB)"/>
+            <rect x="142" y="220" width="266" height="30" rx="5" fill="#f5f1ff"/>
+            <path d="M150 228h250M150 236h250M150 244h250" stroke="#d6cdf5" stroke-width="2"/>
+            <rect x="150" y="164" width="260" height="44" rx="8" fill="url(#gA)"/>
+            <rect x="162" y="172" width="236" height="28" rx="5" fill="#f5f1ff"/>
+            <path d="M170 180h220M170 188h220M170 195h220" stroke="#d6cdf5" stroke-width="2"/>
+          </g>
+          <!-- cap -->
+          <g>
+            <path d="M200 128v26c0 12 38 22 80 22s80-10 80-22v-26z" fill="url(#gC)"/>
+            <polygon points="280,70 420,112 280,152 140,112" fill="#2b2461"/>
+            <polygon points="280,70 420,112 280,152 140,112" fill="none" stroke="#6d28d9" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="280" cy="112" r="6" fill="#f5a623"/>
+            <path d="M280 112L400 136v46" fill="none" stroke="#f5a623" stroke-width="3" stroke-linecap="round"/>
+            <path d="M392 182h16l-3 30h-10z" fill="#f5a623"/>
+          </g>
+          <!-- laurel right -->
+          <g fill="#3b2f8f" opacity=".85">
+            <ellipse cx="452" cy="262" rx="13" ry="34" transform="rotate(22 452 262)"/>
+            <ellipse cx="474" cy="228" rx="11" ry="30" transform="rotate(38 474 228)"/>
+            <ellipse cx="436" cy="226" rx="10" ry="28" transform="rotate(8 436 226)"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Eligibility form ============ -->
+  <div class="wrap">
+    <form id="check-form" class="panel form-panel" novalidate autocomplete="off" aria-labelledby="form-title">
+      <div class="panel-head">
+        <h2 id="form-title"><svg class="ico"><use href="#i-search"/></svg><span data-i18n="form_title">Check your scholarship eligibility</span></h2>
+        <p class="panel-sub" data-i18n="form_sub">Fields marked * are required.</p>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label for="f-name"><span data-i18n="f_name">Name</span> <b>*</b></label>
+          <div class="input"><svg class="ico"><use href="#i-user"/></svg><input id="f-name" name="name" type="text" required maxlength="60" data-i18n-ph="ph_name" placeholder="Enter your name"></div>
+        </div>
+        <div class="field">
+          <label for="f-state"><span data-i18n="f_state">State</span> <b>*</b></label>
+          <div class="input"><svg class="ico"><use href="#i-pin"/></svg><select id="f-state" name="state" required></select></div>
+        </div>
+        <div class="field">
+          <label for="f-category"><span data-i18n="f_category">Category</span> <b>*</b></label>
+          <div class="input"><svg class="ico"><use href="#i-group"/></svg><select id="f-category" name="category" required></select></div>
+        </div>
+        <div class="field">
+          <label for="f-income"><span data-i18n="f_income">Annual family income (₹)</span> <b>*</b></label>
+          <div class="input"><svg class="ico"><use href="#i-rupee"/></svg><input id="f-income" name="annual_income" type="number" min="0" max="100000000" step="1" inputmode="numeric" required data-i18n-ph="ph_income" placeholder="Enter annual income"></div>
+        </div>
+
+        <div class="field">
+          <label for="f-marks"><span data-i18n="f_marks">Marks percentage (%)</span> <b>*</b></label>
+          <div class="input"><svg class="ico"><use href="#i-cap"/></svg><input id="f-marks" name="marks_percentage" type="number" min="0" max="100" step="0.1" inputmode="decimal" required data-i18n-ph="ph_marks" placeholder="Enter marks"></div>
+        </div>
+        <div class="field">
+          <label for="f-gender"><span data-i18n="f_gender">Gender</span> <b>*</b></label>
+          <div class="input"><svg class="ico"><use href="#i-user"/></svg><select id="f-gender" name="gender" required></select></div>
+        </div>
+        <div class="field">
+          <label for="f-level"><span data-i18n="f_level">Course level</span> <b>*</b></label>
+          <div class="input"><svg class="ico"><use href="#i-cap"/></svg><select id="f-level" name="course_level" required></select></div>
+        </div>
+        <div class="field">
+          <label for="f-age"><span data-i18n="f_age">Age</span> <b>*</b></label>
+          <div class="input"><svg class="ico"><use href="#i-clock"/></svg><input id="f-age" name="age" type="number" min="5" max="100" step="1" inputmode="numeric" required data-i18n-ph="ph_age" placeholder="Enter age"></div>
+        </div>
+
+        <div class="field">
+          <label for="f-branch"><span data-i18n="f_branch">Branch / stream</span> <b>*</b></label>
+          <div class="input"><svg class="ico"><use href="#i-db"/></svg><select id="f-branch" name="branch" required></select></div>
+        </div>
+        <div class="field">
+          <label for="f-disability"><span data-i18n="f_disability">Do you have a disability?</span> <b>*</b></label>
+          <div class="input"><svg class="ico"><use href="#i-access"/></svg><select id="f-disability" name="has_disability" required></select></div>
+        </div>
+        <div class="field">
+          <label for="f-minority"><span data-i18n="f_minority">Minority community?</span> <b>*</b></label>
+          <div class="input"><svg class="ico"><use href="#i-group"/></svg><select id="f-minority" name="is_minority" required></select></div>
+        </div>
+        <div class="field">
+          <label for="f-sort" data-i18n="f_sort">Sort results by</label>
+          <div class="input"><svg class="ico"><use href="#i-chart"/></svg><select id="f-sort" name="sort"></select></div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <p class="hint" data-i18n="form_hint">Your answers are sent to the checker only to compute results.</p>
+        <button id="submit-btn" class="btn btn-solid btn-lg" type="submit">
+          <svg class="ico"><use href="#i-search"/></svg>
+          <span data-i18n="btn_check">Check eligibility</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+    </form>
+
+    <!-- ============ Results ============ -->
+    <section id="results" class="results" aria-live="polite" hidden>
+      <div class="print-only print-head">
+        <h2 data-i18n="brand_full">Scholarship &amp; Eligibility Checker</h2>
+        <p id="print-meta"></p>
+      </div>
+      <div class="results-head">
+        <div>
+          <h2 id="results-title" data-i18n="res_title">Your results</h2>
+          <p id="results-summary" class="muted"></p>
+        </div>
+        <div class="results-tools no-print">
+          <button id="print-btn" class="btn btn-ghost" type="button"><svg class="ico"><use href="#i-download"/></svg><span data-i18n="btn_pdf">Download results as PDF</span></button>
+        </div>
+      </div>
+      <div id="results-body"></div>
+      <p class="disclaimer"><svg class="ico"><use href="#i-alert"/></svg><span data-i18n="disclaimer">Always confirm criteria, amounts and dates on the official portal before applying. Scheme details can change.</span></p>
+    </section>
+
+    <!-- ============ Trust strip ============ -->
+    <ul class="strip">
+      <li><svg class="ico"><use href="#i-trophy"/></svg><span data-i18n="strip_1">Central and State schemes</span></li>
+      <li><svg class="ico"><use href="#i-db"/></svg><span data-i18n="strip_2">Built on government datasets</span></li>
+      <li><svg class="ico"><use href="#i-shield"/></svg><span data-i18n="strip_3">Official links on every scheme</span></li>
+      <li><svg class="ico"><use href="#i-headset"/></svg><span data-i18n="strip_4">Guidance on documents</span></li>
+    </ul>
+
+    <div class="info-grid">
+      <article class="info dark">
+        <h3 data-i18n="info1_t">What you get</h3>
+        <ul class="ticks">
+          <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="info1_a">Schemes you qualify for, with reasons</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="info1_b">Near-miss suggestions and what is missing</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="info1_c">Deadlines, with closing-soon alerts</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="info1_d">A document checklist for each scheme</span></li>
+        </ul>
+      </article>
+      <article class="info">
+        <h3 data-i18n="info2_t">Our data sources</h3>
+        <p data-i18n="info2_p">Eligibility rules come from official scheme guidelines. Statistics on the Insights page come from data.gov.in datasets.</p>
+        <a class="btn btn-ghost btn-sm" href="#insights" data-view-link="insights" data-i18n="info2_btn">View datasets</a>
+      </article>
+      <article class="info">
+        <h3 data-i18n="info3_t">Our mission</h3>
+        <p data-i18n="info3_p">To make scholarship access simple, transparent and open to every student in India.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INSIGHTS ================= -->
+<section id="view-insights" class="view" hidden>
+  <div class="wrap page">
+    <h1 class="page-title" data-i18n="ins_title">Insights from government datasets</h1>
+    <p class="notice"><svg class="ico"><use href="#i-alert"/></svg><span data-i18n="ins_note">These are macro statistics from data.gov.in CSV files. They describe institutions and beneficiaries and are not used as eligibility rules.</span></p>
+    <button id="ins-reload" class="btn btn-ghost btn-sm" type="button" data-i18n="reload">Reload</button>
+    <div id="ins-body" class="ins-body"></div>
+  </div>
+</section>
+
+<!-- ================= API SETU ================= -->
+<section id="view-apisetu" class="view" hidden>
+  <div class="wrap page">
+    <h1 class="page-title" data-i18n="api_title">API Setu simulation</h1>
+    <p class="notice warn"><svg class="ico"><use href="#i-alert"/></svg><span data-i18n="api_note">This calls a mock endpoint that follows the API Setu response format. It is not connected to a live government service.</span></p>
+    <div class="api-grid">
+      <div class="panel">
+        <label for="api-body" class="panel-label" data-i18n="api_req">Request body (JSON)</label>
+        <textarea id="api-body" spellcheck="false" rows="12"></textarea>
+        <div class="form-actions">
+          <code id="api-url" class="url"></code>
+          <button id="api-run" class="btn btn-solid" type="button"><span data-i18n="api_run">Send test request</span><span class="spinner" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-label"><span data-i18n="api_res">Response</span> <span id="api-status" class="status"></span></div>
+        <pre id="api-out" class="out" tabindex="0">—</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="view-faq" class="view" hidden>
+  <div class="wrap page narrow">
+    <h1 class="page-title" data-i18n="faq_title">Frequently asked questions</h1>
+    <details class="faq"><summary data-i18n="faq_q1">Is this the official scholarship portal?</summary><p data-i18n="faq_a1">No. This site suggests schemes that match your details. You apply on the official portal linked on each result.</p></details>
+    <details class="faq"><summary data-i18n="faq_q2">What does near-miss mean?</summary><p data-i18n="faq_a2">A near-miss scheme is one you narrowly fail on marks or income. The card shows exactly how far off you are.</p></details>
+    <details class="faq"><summary data-i18n="faq_q3">Do you save my details?</summary><p data-i18n="faq_a3">No. Your answers are processed in memory to calculate results and are not stored. Demo accounts keep only a name, email and hashed password in your own browser.</p></details>
+    <details class="faq"><summary data-i18n="faq_q4">Why do some results say to confirm on the portal?</summary><p data-i18n="faq_a4">Some scheme rules have not yet been checked against the official guideline. Those cards ask you to confirm before you apply.</p></details>
+    <details class="faq"><summary data-i18n="faq_q5">Can I apply for more than one scholarship?</summary><p data-i18n="faq_a5">Often yes, but many schemes do not allow a second scholarship for the same course. Check each scheme's rules on its official page.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <span class="brand-text small"><span data-i18n="brand_full">Scholarship &amp; Eligibility Checker</span></span>
+    <nav aria-label="Footer">
+      <a href="#home" data-view-link="home" data-i18n="nav_home">Home</a>
+      <a href="#insights" data-view-link="insights" data-i18n="nav_insights">Insights</a>
+      <a href="#faq" data-view-link="faq" data-i18n="nav_faq">FAQs</a>
+    </nav>
+    <p class="copy">© <span id="year"></span> <span data-i18n="brand_full">Scholarship &amp; Eligibility Checker</span></p>
+  </div>
+</footer>
+
+<!-- ============ Login / Register / Guest ============ -->
+<dialog id="auth-dialog" aria-labelledby="auth-title">
+  <form method="dialog" class="dlg-close"><button class="icon-btn" aria-label="Close">✕</button></form>
+  <h2 id="auth-title" data-i18n="auth_title">Welcome</h2>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-login" aria-selected="true" data-tab="login" data-i18n="login">Login</button>
+    <button role="tab" id="tab-register" aria-selected="false" data-tab="register" data-i18n="register">Register</button>
+  </div>
+  <form id="auth-form" novalidate>
+    <div class="field" id="auth-name-row" hidden>
+      <label for="a-name" data-i18n="f_name">Name</label>
+      <input id="a-name" type="text" maxlength="60" autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="a-email" data-i18n="email">Email</label>
+      <input id="a-email" type="email" required autocomplete="email">
+    </div>
+    <div class="field">
+      <label for="a-pass" data-i18n="password">Password</label>
+      <input id="a-pass" type="password" required minlength="6" autocomplete="current-password">
+    </div>
+    <p id="auth-msg" class="msg" role="alert"></p>
+    <button id="auth-submit" class="btn btn-solid btn-block" type="submit" data-i18n="login">Login</button>
+  </form>
+  <div class="or"><span data-i18n="or">or</span></div>
+  <button id="guest-btn" class="btn btn-ghost btn-block" type="button" data-i18n="guest">Continue as guest (no data saved)</button>
+  <p class="fine" data-i18n="auth_fine">Demo accounts live only in this browser. Passwords are hashed before storing.</p>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
